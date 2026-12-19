@@ -1,0 +1,291 @@
+/* ==================== 加密授权网关与试刷引导（自适应五科主题与明暗模式） ==================== */
+
+.gate-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg, #f6f4ef) 86%, transparent);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.18s ease;
+}
+
+.gate-loading-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gate-loading-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e4ded3);
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.08));
+  font-size: 0.9rem;
+  color: var(--text-secondary, #4a4f4c);
+}
+
+.gate-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.2px solid var(--accent-soft, rgba(168, 50, 45, 0.2));
+  border-top-color: var(--accent, #a8322d);
+  animation: gateSpin 0.72s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes gateSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 顶栏紧凑解锁/授权徽章按钮（390px 手机端单行绝不折行） */
+.gate-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-color: var(--accent-border, var(--border-strong));
+  background: var(--accent-soft, var(--surface-soft));
+  color: var(--accent, var(--text));
+  font-weight: 600;
+}
+
+.gate-top-btn:hover {
+  border-color: var(--accent);
+  filter: brightness(0.97);
+}
+
+.gate-top-btn.is-unlocked {
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.gate-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.gate-top-btn.is-unlocked .gate-status-dot {
+  background: var(--green, #257a4b);
+}
+
+/* 试刷体验横幅 */
+.gate-demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-md, 12px);
+  background: linear-gradient(
+    135deg,
+    var(--accent-soft, rgba(168, 50, 45, 0.08)) 0%,
+    var(--surface, #fff) 68%
+  );
+  border: 1px solid var(--accent-border, var(--border));
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.04));
+}
+
+.gate-demo-copy {
+  min-width: 0;
+}
+
+.gate-demo-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--text);
+  margin: 0 0 3px;
+}
+
+.gate-demo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--accent);
+  color: #fff;
+}
+
+.gate-demo-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.gate-demo-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* 弹窗内部表单与状态卡片 */
+.gate-modal-card {
+  max-width: 470px !important;
+}
+
+.gate-code-input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm, 8px);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+
+.gate-code-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.gate-msg-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm, 8px);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+}
+
+.gate-msg-box.is-error {
+  border-color: var(--red, #c44536);
+  background: var(--red-soft, #fbeceb);
+  color: var(--red, #c44536);
+}
+
+.gate-msg-box.is-ok {
+  border-color: var(--green, #257a4b);
+  background: var(--green-soft, #e8f5ee);
+  color: var(--green, #257a4b);
+}
+
+.gate-status-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm, 8px);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.86rem;
+}
+
+.gate-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gate-status-label {
+  color: var(--text-muted);
+}
+
+.gate-status-val {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.gate-contact-tip {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* 页面底部克制溯源脚标与授权管理入口 */
+.gate-footer-mark {
+  max-width: 1080px;
+  margin: 4px auto 20px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  opacity: 0.82;
+}
+
+.gate-footer-link {
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  font-size: 0.76rem;
+}
+
+.gate-footer-link:hover {
+  color: var(--accent);
+}
+
+/* 极克制的角落溯源水印（普通授权版显示，截屏带编号，绝不干扰阅读） */
+.gate-watermark-badge {
+  position: fixed;
+  right: 12px;
+  bottom: 10px;
+  z-index: 35;
+  pointer-events: none;
+  user-select: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  opacity: 0.34;
+}
+
+@media (max-width: 640px) {
+  .gate-demo-banner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 13px;
+    gap: 10px;
+  }
+  .gate-demo-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .gate-footer-mark {
+    padding: 0 12px calc(72px + env(safe-area-inset-bottom));
+    margin-bottom: 0;
+  }
+  .gate-watermark-badge {
+    bottom: calc(64px + env(safe-area-inset-bottom));
+    right: 10px;
+    font-size: 0.66rem;
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#a8322d"/>
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 极简展开书卷 -->
+    <path d="M120 344 C156 320, 214 322, 256 348 C298 322, 356 320, 392 344 L392 192 C356 170, 298 172, 256 196 C214 172, 156 170, 120 192 Z" stroke-width="20"/>
+    <line x1="256" y1="196" x2="256" y2="348" stroke-width="16" stroke-opacity="0.82"/>
+    <line x1="158" y1="234" x2="220" y2="234" stroke-width="12" stroke-opacity="0.72"/>
+    <line x1="158" y1="274" x2="216" y2="274" stroke-width="12" stroke-opacity="0.72"/>
+    <line x1="292" y1="234" x2="354" y2="234" stroke-width="12" stroke-opacity="0.72"/>
+    <line x1="296" y1="274" x2="354" y2="274" stroke-width="12" stroke-opacity="0.72"/>
+    <!-- 顶部启明星徽 -->
+    <path d="M256 102 L267 132 L299 132 L273 150 L283 180 L256 162 L229 180 L239 150 L213 132 L245 132 Z" fill="#ffffff" stroke="none"/>
+  </g>
+</svg>

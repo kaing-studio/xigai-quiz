@@ -1,0 +1,17 @@
+{
+  "name": "习概错题集 · 主动回忆自测台",
+  "short_name": "习概错题",
+  "description": "《习近平新时代中国特色社会主义思想概论》15专题单选+多选主动回忆自测台，支持间隔复测、多选专项突破与双端云同步",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#a8322d",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
