@@ -322,7 +322,7 @@
   // === KAING_UI_V2_HELPER_START ===
   const V2_SUBJECT_ID = "xigai";
   const V2_SUBJECT_NAME = "习概错题集";
-  const V2_SUBJECT_SOURCE = "课程复习题库（32 页原卷单选 + 多选去重精校）+ 22 组易混提法对比卡";
+  const V2_SUBJECT_SOURCE = "雨课堂复习题库（32 页原卷单选 + 多选去重精校）+ 22 组易混提法对比卡";
   const V2_CLOUD_NS = "xigai:";
   const NEG_CUE_RE = /(不包括|不属于|不正确|不恰当|不合适|不符合|不具有|不用于|不产生|不出现|不引起|不能|不可|不得|不会|错误的是|错误的说法|说法错误|叙述错误|描述错误|哪项错误|下列错误|除外|不是)/g;
   const INSTANT_JUDGE_KEY = "kaing_instant_judge_v1";
