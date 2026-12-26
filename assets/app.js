@@ -514,6 +514,15 @@
     if (curKey === _v2LastRenderedKey) return;
     _v2LastRenderedKey = curKey;
     clearV2Focus();
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => clearV2Focus());
+    }
+    const optsWrap = document.getElementById("quizOptions");
+    if (optsWrap) {
+      optsWrap.classList.add("v2-suppress-hover");
+      const releaseHover = () => optsWrap.classList.remove("v2-suppress-hover");
+      document.addEventListener("pointermove", releaseHover, { once: true, passive: true });
+    }
     const qc = document.getElementById("questionCard");
     if (qc) {
       qc.classList.remove("v2-card-enter");
@@ -631,6 +640,7 @@
         '<span class="hero-ring-label">全科掌握度</span>' +
         '<span class="hero-ring-num">' + masteredCount + ' / ' + totalCount + ' 题</span>' +
       '</div>';
+    syncV2DemoLabels();
   }
 
   function scrollQuizArenaTop() {
